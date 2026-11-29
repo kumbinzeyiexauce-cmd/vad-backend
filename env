@@ -1,0 +1,2 @@
+PORT=3000
+JWT_SECRET=mon_super_secret_pour_canal
