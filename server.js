@@ -122,6 +122,20 @@ app.get('/api/parametres', (req, res) => {
     });
 });
 
+// ==========================================
+// 🛠️ AJOUT : Route de test API
+// ==========================================
+app.get('/api', (req, res) => {
+    res.json({ status: "OK", message: "L'API VAD est en ligne !" });
+});
+
+// ==========================================
+// 🛠️ AJOUT : Gestion des erreurs 404 en JSON
+// ⚠️ DOIT ÊTRE TOUT À LA FIN, JUSTE AVANT app.listen
+// ==========================================
+app.use((req, res) => {
+    res.status(404).json({ error: "Route non trouvée sur le serveur." });
+});
 
 app.listen(PORT, () => {
     console.log(`🚀 Serveur VAD démarré sur http://localhost:${PORT}`);
